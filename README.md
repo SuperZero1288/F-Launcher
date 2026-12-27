@@ -10,24 +10,32 @@
   <a href="https://github.com/SuperZero1288/F-Launcher/releases"><img alt="累計ダウンロード数" src="https://img.shields.io/github/downloads/SuperZero1288/F-Launcher/total?label=Downloads&amp;color=3CA797"></a>
 </p>
 <p align="center">
-  <a href="https://github.com/SuperZero1288/F-Launcher/releases"><strong>APK をダウンロード</strong></a>
+  <a href="https://github.com/SuperZero1288/F-Launcher/releases"><strong>APK を入手</strong></a>
   &nbsp; · &nbsp; <a href="https://superzero1288.github.io/F-Launcher/">公式サイト</a>
   &nbsp; · &nbsp; <a href="https://github.com/SuperZero1288/F-Launcher/issues">不具合の報告</a>
 </p>
 
 ## テーマ
 
-| Material | LiquidGlass | Pebble |
-| :---: | :---: | :---: |
-| ![Material のホーム画面](docs/images/material.webp) | ![LiquidGlass のホーム画面](docs/images/liquidglass.webp) | ![Pebble のホーム画面](docs/images/pebble.webp) |
+<p align="center">
+  <img src="docs/images/material.webp" width="32%" alt="Material のホーム画面">
+  <img src="docs/images/liquidglass.webp" width="32%" alt="LiquidGlass のホーム画面">
+  <img src="docs/images/pebble.webp" width="32%" alt="Pebble のホーム画面">
+  <br>
+  <sub>左から Material、LiquidGlass、Pebble</sub>
+</p>
 
-同じ壁紙と配置でテーマを切り替えた例です。「テーマと壁紙」で全体のテーマを選んだあと、アイコン、内蔵ウィジェット、ロック画面のテーマを個別に変更できます。LiquidGlass は設定画面では「ガラス」と表示されます。
+壁紙と配置をそろえてテーマを切り替えた例です。「テーマと壁紙」で全体のテーマを選んだあと、アイコン、内蔵ウィジェット、ロック画面のテーマを個別に変更できます。LiquidGlass は設定画面では「ガラス」と表示されます。
 
 ## ホーム画面とロック画面
 
-| ホーム編集 | ロック画面の時計 | 設定 |
-| :---: | :---: | :---: |
-| ![セカンドスペースとホームを分けて編集](docs/images/editor.webp) | ![ロック画面のプレビューと時計のスタイル選択](docs/images/lock.webp) | ![ホームのプレビューと設定項目](docs/images/settings.webp) |
+<p align="center">
+  <img src="docs/images/editor.webp" width="32%" alt="セカンドスペースとホームを分けて編集">
+  <img src="docs/images/lock.webp" width="32%" alt="ロック画面のプレビューと時計のスタイル選択">
+  <img src="docs/images/settings.webp" width="32%" alt="ホームのプレビューと設定項目">
+  <br>
+  <sub>左からホーム編集、ロック画面の時計、設定</sub>
+</p>
 
 - **セカンドスペース**　上部に置いた時計やアプリは、下のページを左右に切り替えても同じ位置に残ります。上下それぞれの行数と列数を調整できます。
 - **ウィジェットスタック**　複数のウィジェットを同じ場所に重ね、スワイプして切り替えられます。
