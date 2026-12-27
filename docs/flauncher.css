@@ -371,6 +371,11 @@ button.fl-phone:focus-visible{outline:3px solid var(--md-sys-color-primary-fixed
 .fl-tagline{margin:0;color:#d1cfda}
 .fl-lead{max-width:40em;margin:0;color:var(--md-sys-color-on-surface-variant)}
 .fl-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.fl-actions .md-button-filled{color:var(--md-sys-color-on-primary)}
+.fl-actions .md-button-tonal{color:var(--md-sys-color-on-secondary-container)}
+.fl-release{margin:0 0 0 4px}
+.fl-release a,.fl-spec a{text-underline-offset:.2em}
+.fl-release a{color:var(--md-sys-color-on-surface-variant)}
 .fl-demo{--phone-w:320px;display:grid;justify-items:center}
 .fl-demo .fl-phone{--phone-w:inherit}
 /* 「自分好みにデザイン」: F Launcher の設定画面のいちばん上のカード（グレーのグラデーション） */
