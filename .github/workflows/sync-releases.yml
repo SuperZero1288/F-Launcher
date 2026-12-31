@@ -1,0 +1,53 @@
+name: Sync website releases
+
+on:
+  release:
+    types: [published, edited]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: website-releases
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.release.tag_name, 'FORM-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Release events point at the release tag. The website lives on main.
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - run: node --test scripts/sync-releases.test.cjs
+      - name: Update the embedded downloads and version history
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISHED_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          for delay in 0 10 30 60; do
+            sleep "$delay"
+            if gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" | node scripts/sync-releases.cjs; then
+              exit 0
+            fi
+          done
+          exit 1
+      - name: Commit only changed download information
+        run: |
+          if ! git diff --quiet -- docs/index.html; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add docs/index.html
+            git commit -m 'docs: sync website downloads with GitHub Releases'
+            git push
+          fi
+      # A push with GITHUB_TOKEN alone does not rebuild branch-based Pages.
+      - name: Rebuild GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
