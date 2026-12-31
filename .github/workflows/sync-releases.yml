@@ -17,7 +17,7 @@ jobs:
   sync:
     if: github.event_name == 'workflow_dispatch' || startsWith(github.event.release.tag_name, 'FORM-')
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       # Release events point at the release tag. The website lives on main.
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -46,8 +46,29 @@ jobs:
             git commit -m 'docs: sync website downloads with GitHub Releases'
             git push
           fi
-      # A push with GITHUB_TOKEN alone does not rebuild branch-based Pages.
-      - name: Rebuild GitHub Pages
+      - name: Check the published page and request a build only if needed
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        run: |
+          revision=$(git rev-parse HEAD)
+          live() {
+            curl -fsS --max-time 8 "https://superzero1288.github.io/F-Launcher/?sync=$revision-$1" |
+              cmp -s docs/index.html -
+          }
+          if live 0; then exit 0; fi
+
+          # Some Pages configurations enqueue a build on the bot push, others do not.
+          sleep 5
+          pages="repos/$GITHUB_REPOSITORY/pages/builds"
+          latest=$(gh api "$pages/latest" --jq 'select(.status != "errored") | .commit')
+          if [[ "$latest" != "$revision" ]]; then
+            gh api --method POST "$pages"
+          fi
+
+          for attempt in {1..12}; do
+            sleep 10
+            if live "$attempt"; then exit 0; fi
+          done
+          echo "::error::The published download page did not match docs/index.html."
+          exit 1
