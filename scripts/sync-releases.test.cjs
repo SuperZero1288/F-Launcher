@@ -18,29 +18,35 @@ function release(tag, published) {
       browser_download_url: base + '/download/' + tag + '/' + name }],
   };
 }
-const beta = release('FORM-00.02.000-beta.1', '2027-01-01T16:00:00Z');
-const stable = release('FORM-00.02.000', '2027-01-02T16:00:00Z');
+const legacyBeta = release('FORM-00.01.000-beta.2', '2026-12-30T09:50:08Z');
+const beta = release('FORM-00.beta.3', '2027-01-01T16:00:00Z');
+const stable = release('FORM-01.rl.0', '2027-01-02T16:00:00Z');
+const patch = release('FORM-01.rl.0-1', '2027-01-03T16:00:00Z');
 
-test('published pre-releases and stable builds update all static links and history', () => {
-  const preview = updatePage(html, [beta], beta.tag_name);
+test('published pre-releases, official RL builds and legacy history update all static links', () => {
+  const preview = updatePage(html, [legacyBeta, beta], beta.tag_name);
   assert.ok(preview.includes('ベータ版 · 2027-01-02 · 2.0 MB'));
-  const items = [beta, stable];
-  const next = updatePage(preview, items, stable.tag_name);
+  assert.ok(preview.includes(legacyBeta.assets[0].browser_download_url));
+  const items = [legacyBeta, beta, stable, patch];
+  const next = updatePage(preview, items, patch.tag_name);
   for (const id of ['heroApkBtn', 'latestApkBtn']) {
-    assert.ok(next.includes('id="' + id + '" href="' + stable.assets[0].browser_download_url + '"'));
+    assert.ok(next.includes('id="' + id + '" href="' + patch.assets[0].browser_download_url + '"'));
   }
-  assert.ok(next.includes('id="latestNotesBtn" href="' + base + '/tag/' + stable.tag_name + '"'));
-  assert.ok(next.includes('id="latestVer">FORM 00.02.000</'));
-  assert.ok(next.includes('id="heroMeta">FORM 00.02.000 · 2.0 MB'));
-  assert.ok(next.includes('id="latestSub">正式版 · 2027-01-03 · 2.0 MB'));
+  assert.ok(next.includes('id="latestNotesBtn" href="' + base + '/tag/' + patch.tag_name + '"'));
+  assert.ok(next.includes('id="latestVer">FORM 01.rl.0-1</'));
+  assert.ok(next.includes('id="heroMeta">FORM 01.rl.0-1 · 2.0 MB'));
+  assert.ok(next.includes('id="latestSub">正式版 · 2027-01-04 · 2.0 MB'));
   assert.ok(next.includes('id="latestShaText">SHA-256: ' + digest));
   assert.ok(next.includes(beta.assets[0].browser_download_url));
   assert.equal(updatePage(next, items), next);
 });
 
-test('never substitute drafts, unrelated APKs or unfinished uploads', () => {
+test('never substitute drafts, invalid FORM tags, unrelated APKs or unfinished uploads', () => {
   const invalid = [
     { ...stable, draft: true }, { ...stable, assets: [] }, { ...stable, tag_name: 'other' },
+    release('FORM-00.rl.0', '2027-01-02T16:00:00Z'),
+    release('FORM-01.beta.0', '2027-01-02T16:00:00Z'),
+    release('FORM-0.beta.3', '2027-01-02T16:00:00Z'),
     ...[{ state: 'starter' }, { size: 0 }, { name: 'debug.apk' }, { browser_download_url: 'https://example.org/file' }]
       .map(changes => ({ ...stable, assets: [{ ...stable.assets[0], ...changes }] })),
   ];

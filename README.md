@@ -54,9 +54,9 @@
 
 ### 更新方法
 
-F Launcher の設定で「アプリと端末の情報」を開き、「バージョン」カードの「更新を確認」をタップします。新しい APK を開いて上書きインストールすると、設定と配置を引き継げます。
+F Launcher の設定で「F Launcherについて」を開き、「バージョン」カードの「更新を確認」をタップします。同じ画面の「更新チャンネル」で、通常（正式版）とベータを切り替えられます。新しい APK を開いて上書きインストールすると、設定と配置を引き継げます。
 
-**FORM 00.01.000-beta.1 をお使いの方**は、次の更新時に一度だけ [Releases](https://github.com/SuperZero1288/F-Launcher/releases) から手動で更新してください。この版の更新確認は、新しい FORM 形式のタグに対応していません。
+**FORM 00.01.000-beta.1 / beta.2 をお使いの方**は、`FORM 00.beta.3` 以降の新しい FORM 形式への移行時に一度だけ [Releases](https://github.com/SuperZero1288/F-Launcher/releases) から手動で更新してください。
 
 <details>
 <summary>公開前の開発版を使っていた場合</summary>
